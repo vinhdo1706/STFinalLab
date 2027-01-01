@@ -6,7 +6,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-05
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; Tính phí HIGH 3 thiết bị trễ 6 hoặc 10 ngày, NORMAL 2 thiết bị trễ 26 ngày; hoặc trả phiếu đã mượn.
+- Reproduce: Trên v1, chạy test_deposit_and_late_fee với TC-073 (HIGH, thường, 3, trễ 6 ngày), TC-074 (HIGH, CLB, 3, trễ 7 ngày), TC-076 (NORMAL, thường, 2, trễ 26 ngày) và TC-077 (HIGH, thường, 3, trễ 10 ngày). Gọi rules.late_fee với các tham số tương ứng, đối chiếu trần tổng phí. Với TC-073-unit-service: fixture actual_service dùng MemoryRepo sạch, sinh viên sv01, stub 2027-01-01 09:00; seed phiếu BORROWED item 1, số lượng 3, hạn 2026-12-26; gọi review return, kiểm status RETURNED và late_fee.
 - Expected: Tổng phí một phiếu tối đa 500.000 đ.
 - Root cause: app/rules.py:38, late_fee: áp trần trước khi nhân số lượng.
 - Severity / Priority: Major / P1 — Ảnh hưởng trực tiếp số tiền người dùng.
@@ -24,7 +24,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-02
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; Tìm Laptop Dell bằng laptop hoặc '  LaPtOp  '.
+- Reproduce: Trên v1, gọi rules.match_name với tên Laptop Dell và lần lượt từ khóa laptop, hai khoảng trắng + LaPtOp + hai khoảng trắng (TC-011-unit, TC-012-unit). Với API, dùng guest sạch, dữ liệu search_cases.json TC-011/012; GET /api/items với q tương ứng, kiểm JSON 200, danh sách id [1] và total=1.
 - Expected: Tìm không phân biệt hoa thường, bỏ khoảng trắng hai đầu.
 - Root cause: app/rules.py:54, match_name: so sánh trực tiếp chuỗi.
 - Severity / Priority: Major / P2 — Người dùng bỏ sót thiết bị.
@@ -41,7 +41,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-10
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; Phiếu ở trạng thái không cho phép duyệt/từ chối; staff yêu cầu chuyển trạng thái.
+- Reproduce: Trên v1, dùng isolated_service (FakeRepo sạch, fixed_now 2027-01-01 09:00), mail_mock spec Mailer; seed phiếu sv01 item 5, số lượng 2 lần lượt APPROVED và RETURNED. Gọi review(id, approve, recipient@edu.test) cho TC-146 hoặc review(id, reject, recipient@edu.test) cho TC-147; kiểm AppError 409, bản ghi không đổi và send.assert_not_called().
 - Expected: 409, trạng thái không đổi, không gửi email.
 - Root cause: app/service.py:124–126, review: notify trước change.
 - Severity / Priority: Major / P1 — Thông báo sai kết quả nghiệp vụ.
@@ -56,7 +56,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-11
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; sv01 gửi phiếu HIGH với ảnh chỉ có header PNG/JPG.
+- Reproduce: Trên v1, fixture actual_service sạch, sv01, ngày cố định 2027-01-01. TC-153-unit-truncated-png/jpg: tạo card.png từ b'\x89PNG' hoặc card.jpg từ b'\xff\xd8\xff', mã hóa Base64. Dùng loan_data(item_id=1, quantity=1, days=3, date_offset=0, purpose='Mượn thiết bị học tập', photo=payload); gọi create, kiểm 422, fields.photo, repo không có phiếu. API TC-153-api-truncated-png/jpg dùng account sv01 với fresh reset, file.png/file.jpg cùng byte; POST /api/loans, kiểm 422 JSON fields.photo rồi GET /api/loans total=0, items=[].
 - Expected: 422 và fields.photo; không tạo phiếu.
 - Root cause: app/rules.py:75–80, photo_error: chỉ kiểm tra vài byte đầu.
 - Severity / Priority: Major / P1 — Bỏ qua điều kiện xác minh thẻ.
@@ -73,7 +73,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-06
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; Tạo phiếu rồi reject, xem available hoặc mượn chiếc cuối.
+- Reproduce: Trên v1, TC-087: actual_service/MemoryRepo sạch, seed REJECTED của sv01, item 5 stock=4, quantity=2; đọc item(5), expected available=4. TC-092-unit: sv01 tạo phiếu item 6 stock=1, quantity=1, nhận hôm nay, 3 ngày; kiểm available=0; review reject; kiểm status REJECTED và available=1. API TC-092: fresh reset, sv01 POST /api/loans item 6, quantity=1; staff reject (200); sv01 GET lại phiếu để kiểm REJECTED; GET /api/items/6 để kiểm available=1.
 - Expected: Phiếu REJECTED không giữ thiết bị.
 - Root cause: app/service.py:45, holding: thiếu loại REJECTED.
 - Severity / Priority: Major / P1 — Tồn sai, từ chối mượn hợp lệ.
@@ -89,7 +89,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-07
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; sv01 gửi phiếu khiến tổng đang giữ đúng 3; hoặc hủy rồi mượn tiếp.
+- Reproduce: Trên v1, TC-094 unit/API: sv01 trên kho sạch, tạo item 5 quantity=2 rồi item 6 quantity=1, ngày nhận hôm nay, 3 ngày; kiểm cả hai tạo thành công và tổng giữ=3. TC-096-unit: seed REQUESTED item 6 quantity=1, sv01 hủy rồi tạo item 5 quantity=3. TC-096 API: sv01 tạo item 5 quantity=2, hủy và đọc lại CANCELLED, tạo item 5 quantity=3, đọc danh sách và cộng chỉ trạng thái giữ; expected tổng 3.
 - Expected: Cho phép tổng bằng 3, từ chối khi lớn hơn 3.
 - Root cause: app/service.py:76, create: >= MAX_ITEMS.
 - Severity / Priority: Major / P1 — Vi phạm giới hạn được phép.
@@ -106,7 +106,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-09
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; sv02 tạo phiếu, sv01 GET /api/loans/{id} của sv02.
+- Reproduce: Trên v1, dùng hai HTTP session tách biệt sau fresh reset. Đăng nhập sv02 (CLB) và sv01, sv02 tạo item 5 quantity=1, nhận hôm nay, mượn 3 ngày, mục đích mặc định; kiểm phiếu REQUESTED 201 và đọc lại của chủ. Từ session sv01 GET /api/loans/{id} của sv02 (TC-136), kiểm 403 JSON ERROR, không trả dữ liệu phiếu.
 - Expected: 403, không lộ dữ liệu phiếu.
 - Root cause: app/server.py:176–177, loan_get: thiếu kiểm tra chủ sở hữu.
 - Severity / Priority: Critical / P1 — Rò thông tin người khác.
@@ -120,7 +120,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-12
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; GET /api/items?available=abc.
+- Reproduce: Trên v1, fresh reset, dùng guest chưa đăng nhập; GET /api/items?available=abc (TC-164). Kiểm status thuộc 4xx, JSON theo ERROR schema và không có traceback.
 - Expected: 4xx JSON, không traceback.
 - Root cause: app/server.py:157, items: int() nhận chuỗi sai.
 - Severity / Priority: Major / P1 — Lỗi client bị xử lý như lỗi server.
@@ -134,7 +134,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-01
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; sv03 nhập sai 3 lần, rồi nhập đúng.
+- Reproduce: Trên v1, fresh reset, guest mới; gọi POST /api/login cho sv03 với mật khẩu thử sai ba lần liên tiếp, rồi mật khẩu mẫu đúng từ settings (TC-007). Ghi đủ bốn response; kiểm schema ERROR, 4xx và dãy status [401, 401, 423, 423].
 - Expected: 401, 401, 423, 423 (cách hiểu nghiêm ngặt trong test plan).
 - Root cause: app/server.py:139–141, login: kiểm tra khóa trước tăng bộ đếm.
 - Severity / Priority: Major / P1 — Phản hồi khóa trễ một lần.
@@ -148,7 +148,7 @@ Nguồn Expected: FL01 §1.2; actual: JUnit v1 Windows, CI v1 run 53134578558. D
 
 - Requirement: REQ-02
 - Môi trường: EduLend v1, Windows; CI Ubuntu.
-- Reproduce: dữ liệu gốc hoặc fixture reset; Mở trang danh sách, xem Máy ảnh (available=0).
+- Reproduce: Trên v1, fresh UI context, mở CatalogPage, xác nhận 7 thiết bị, tìm không lọc. Định vị card Micro cài áo (Ngừng cho mượn) và Máy ảnh (Hết thiết bị); chụp ảnh trước assertion, đếm link Mượn tương ứng của hai card (TC-019). Expected cặp (0, 0).
 - Expected: Không link Mượn nếu hết hoặc ngừng cho mượn.
 - Root cause: app/web.py:47, HOME: chỉ kiểm tra active.
 - Severity / Priority: Minor / P2 — Giao diện mời thao tác không khả dụng.
