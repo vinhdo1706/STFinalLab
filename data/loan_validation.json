@@ -1,0 +1,17 @@
+[
+  {"name":"quantity_zero","tc":"TC-024","overrides":{"quantity":0},"fields":["quantity"]},
+  {"name":"quantity_one","tc":"TC-025","overrides":{"quantity":1},"fields":[]},
+  {"name":"quantity_three","tc":"TC-027","overrides":{"quantity":3},"fields":[]},
+  {"name":"quantity_four","tc":"TC-028","overrides":{"quantity":4},"fields":["quantity"]},
+  {"name":"quantity_string","tc":"TC-047","overrides":{"quantity":"1"},"fields":["quantity"]},
+  {"name":"quantity_boolean","tc":"TC-048","overrides":{"quantity":true},"fields":["quantity"]},
+  {"name":"date_previous","tc":"TC-029","overrides":{"date_offset":-1},"fields":["date"]},
+  {"name":"date_plus_seven","tc":"TC-033","overrides":{"date_offset":7},"fields":[]},
+  {"name":"date_plus_eight","tc":"TC-034","overrides":{"date_offset":8},"fields":["date"]},
+  {"name":"days_zero","tc":"TC-035","overrides":{"days":0},"fields":["days"]},
+  {"name":"days_fourteen","tc":"TC-039","overrides":{"days":14},"fields":[]},
+  {"name":"days_fifteen","tc":"TC-040","overrides":{"days":15},"fields":["days"]},
+  {"name":"purpose_nine","tc":"TC-041","overrides":{"purpose":"aaaaaaaaa"},"fields":["purpose"]},
+  {"name":"purpose_ten","tc":"TC-042","overrides":{"purpose":"aaaaaaaaaa"},"fields":[]},
+  {"name":"all_four_invalid","tc":"TC-060","overrides":{"quantity":0,"date_offset":-1,"days":15,"purpose":"abc"},"fields":["quantity","date","days","purpose"]}
+]

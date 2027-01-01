@@ -1,0 +1,13 @@
+id,name,risk
+REQ-01,Đăng nhập và đăng xuất,cao
+REQ-02,Tìm và lọc thiết bị,thấp
+REQ-03,Chi tiết và số lượng còn,vừa
+REQ-04,Kiểm tra dữ liệu phiếu mượn,cao
+REQ-05,Đặt cọc và phí trả trễ,cao
+REQ-06,Không mượn quá số lượng còn,cao
+REQ-07,Giới hạn 3 thiết bị đang giữ,vừa
+REQ-08,Vòng đời phiếu mượn,cao
+REQ-09,Phân quyền,cao
+REQ-10,Email thông báo,vừa
+REQ-11,Ảnh thẻ sinh viên,vừa
+REQ-12,Hợp đồng chung của API,cao

@@ -1,0 +1,173 @@
+﻿id,requirement,technique,priority,precondition,steps,data,expected,level
+TC-001,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login,sv01; TEST_PASSWORD,"200; username=sv01, name=Nguyễn An, role=STUDENT, club=false; cookie session",API
+TC-002,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login,sv02; TEST_PASSWORD,"200; username=sv02, name=Trần Bình, role=STUDENT, club=true; cookie session",API
+TC-003,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login,staff; TEST_PASSWORD,"200; username=staff, name=Phòng Quản trị, role=STAFF; cookie session",API
+TC-004,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login,sv01; mật khẩu sai,401; không cấp session,API
+TC-005,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login,thiếu username,422; không cấp session,API
+TC-006,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login,thiếu password,422; không cấp session,API
+TC-007,REQ-01,State transition,Cao,"Dữ liệu gốc, phiên mới","Đăng nhập sai sv03 lần 1, 2, 3; ghi riêng response từng lần",mật khẩu sai; rồi TEST_PASSWORD,Lần 1–2: 401; lần 3: 423 theo cách hiểu nghiêm ngặt (ghi nhận điểm chưa rõ); lần 4 đúng vẫn 423,API
+TC-008,REQ-01,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập,"Lưu session cũ, POST logout rồi GET /api/loans bằng session cũ",cookie cũ,Logout 200; GET 401,API
+TC-009,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới","Nhập login, explicit wait",sv01; TEST_PASSWORD,Về trang chủ; tên Nguyễn An,Selenium
+TC-010,REQ-01,EP,Cao,"Dữ liệu gốc, phiên mới","Nhập login sai, explicit wait",sv01; mật khẩu sai,Hiện lỗi; vẫn ở trang login,Selenium
+TC-011,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items,q=laptop,200; chỉ id=1,API
+TC-012,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items,q=  LaPtOp  ,200; chỉ id=1,API
+TC-013,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items,q=Máy&category=VIDEO&available=1,200; chỉ id=3,API
+TC-014,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items,category=VIDEO&available=1,200; chỉ id=3,API
+TC-015,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items,category=AUDIO&available=1,"200; id=5,6; không id=7",API
+TC-016,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items,category=INVALID,422; fields.category,API
+TC-017,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items,q=không tồn tại xyz,200; items=[]; total=0,API
+TC-018,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",Mở trang Thiết bị; thao tác theo dữ liệu,chọn VIDEO + chỉ hiện còn,Chỉ Máy chiếu; không Máy ảnh,Playwright
+TC-019,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",Mở trang Thiết bị; thao tác theo dữ liệu,"tất cả; id=4,7",Không có link Mượn trên hai card,Playwright
+TC-020,REQ-02,EP,Vừa,"Dữ liệu gốc, phiên mới",Mở trang Thiết bị; thao tác theo dữ liệu,bấm Quy định,Mở tab mới; tiêu đề Quy định mượn thiết bị,Playwright
+TC-021,REQ-03,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items/5,id=5,200; available=4,API
+TC-022,REQ-03,EP,Vừa,"Dữ liệu gốc, phiên mới",GET /api/items/999,id=999,404; JSON error,API
+TC-023,REQ-03,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,Tạo phiếu NORMAL 2 micro rồi GET item,"id=5, qty=2",201; GET 200; available=2,API
+TC-024,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,quantity=0,Chỉ có lỗi quantity,Unit
+TC-025,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,quantity=1,Không có lỗi,Unit
+TC-026,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,quantity=2,Không có lỗi,Unit
+TC-027,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,quantity=3,Không có lỗi,Unit
+TC-028,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,quantity=4,Chỉ có lỗi quantity,Unit
+TC-029,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,date=D-1,Chỉ có lỗi date,Unit
+TC-030,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,date=D,Không có lỗi,Unit
+TC-031,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,date=D+1,Không có lỗi,Unit
+TC-032,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,date=D+6,Không có lỗi,Unit
+TC-033,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,date=D+7,Không có lỗi,Unit
+TC-034,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,date=D+8,Chỉ có lỗi date,Unit
+TC-035,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,days=0,Chỉ có lỗi days,Unit
+TC-036,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,days=1,Không có lỗi,Unit
+TC-037,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,days=2,Không có lỗi,Unit
+TC-038,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,days=13,Không có lỗi,Unit
+TC-039,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,days=14,Không có lỗi,Unit
+TC-040,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,days=15,Chỉ có lỗi days,Unit
+TC-041,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,"purpose=""a"" × 9",Chỉ có lỗi purpose,Unit
+TC-042,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,"purpose=""a"" × 10",Không có lỗi,Unit
+TC-043,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,"purpose=""a"" × 11",Không có lỗi,Unit
+TC-044,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,"purpose=""a"" × 199",Không có lỗi,Unit
+TC-045,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,"purpose=""a"" × 200",Không có lỗi,Unit
+TC-046,REQ-04,BVA,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors với đúng một trường thay đổi,"purpose=""a"" × 201",Chỉ có lỗi purpose,Unit
+TC-047,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,"quantity=""1""",Chỉ có lỗi quantity,Unit
+TC-048,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,quantity=true,Chỉ có lỗi quantity,Unit
+TC-049,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,quantity=1.5,Chỉ có lỗi quantity,Unit
+TC-050,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,quantity=thiếu,Chỉ có lỗi quantity,Unit
+TC-051,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,"date=""abc""",Chỉ có lỗi date,Unit
+TC-052,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,date=thiếu,Chỉ có lỗi date,Unit
+TC-053,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,"days=""3""",Chỉ có lỗi days,Unit
+TC-054,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,days=true,Chỉ có lỗi days,Unit
+TC-055,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,days=1.5,Chỉ có lỗi days,Unit
+TC-056,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,days=thiếu,Chỉ có lỗi days,Unit
+TC-057,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,purpose=123,Chỉ có lỗi purpose,Unit
+TC-058,REQ-04,EP,Cao,Các trường khác hợp lệ; D là hôm nay hoặc ngày cố định của unit,Gọi loan_errors,purpose=thiếu,Chỉ có lỗi purpose,Unit
+TC-059,REQ-04,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans rồi GET /api/loans,"id=5, quantity=""1""; còn lại đúng",422; fields chỉ quantity; không có phiếu,API
+TC-060,REQ-04,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans rồi GET /api/loans,id=5; qty=0; date=D-1; days=15; purpose=abc,"422; fields đủ quantity,date,days,purpose; không tạo phiếu",API
+TC-061,REQ-04,BVA,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans rồi GET phiếu,id=5; qty=1; date=D+7; days=14; purpose=10 ký tự,"201; due=D+21, REQUESTED; GET cùng giá trị",API
+TC-062,REQ-04,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,id=7; dữ liệu khác hợp lệ,409; không tạo phiếu,API
+TC-063,REQ-04,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,"Mở Micro, sửa dữ liệu, bấm Gửi yêu cầu",quantity=4; days=15; hợp lệ các trường khác,Hiện cả lỗi số lượng và số ngày; không tạo phiếu,Playwright
+TC-064,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-01; HIGH; club=False; qty=2; late_days=-1,Cọc=1000000; phí=0 đồng,Unit
+TC-065,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-02; HIGH; club=False; qty=2; late_days=0,Cọc=1000000; phí=0 đồng,Unit
+TC-066,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-03; HIGH; club=False; qty=2; late_days=1,Cọc=1000000; phí=60000 đồng,Unit
+TC-067,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-04; HIGH; club=True; qty=2; late_days=1,Cọc=500000; phí=0 đồng,Unit
+TC-068,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-05; HIGH; club=True; qty=2; late_days=2,Cọc=500000; phí=60000 đồng,Unit
+TC-069,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-06; NORMAL; club=False; qty=2; late_days=2,Cọc=200000; phí=40000 đồng,Unit
+TC-070,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-07; NORMAL; club=True; qty=2; late_days=2,Cọc=100000; phí=20000 đồng,Unit
+TC-071,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-08; NORMAL; club=True; qty=2; late_days=0,Cọc=100000; phí=0 đồng,Unit
+TC-072,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-09; HIGH; club=False; qty=3; late_days=5,Cọc=1500000; phí=450000 đồng,Unit
+TC-073,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-10; HIGH; club=False; qty=3; late_days=6,Cọc=1500000; phí=500000 đồng,Unit
+TC-074,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-11; HIGH; club=True; qty=3; late_days=7,Cọc=750000; phí=500000 đồng,Unit
+TC-075,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-12; NORMAL; club=False; qty=2; late_days=25,Cọc=200000; phí=500000 đồng,Unit
+TC-076,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-13; NORMAL; club=False; qty=2; late_days=26,Cọc=200000; phí=500000 đồng,Unit
+TC-077,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-14; HIGH; club=False; qty=3; late_days=10,Cọc=1500000; phí=500000 đồng,Unit
+TC-078,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-15; NORMAL; club=True; qty=1; late_days=1,Cọc=50000; phí=0 đồng,Unit
+TC-079,REQ-05,Decision table,Cao,Không cần server,Gọi deposit và late_fee,DT-16; NORMAL; club=False; qty=1; late_days=-1,Cọc=100000; phí=0 đồng,Unit
+TC-080,REQ-05,Decision table,Cao,"Dữ liệu gốc, phiên mới; sv01 đã login",POST /api/loans rồi GET phiếu,"HIGH; id=1; quantity=2; dữ liệu hợp lệ, ảnh thật nếu HIGH",201; deposit=1000000; GET cùng số tiền,API
+TC-081,REQ-05,Decision table,Cao,"Dữ liệu gốc, phiên mới; sv02 đã login",POST /api/loans rồi GET phiếu,"HIGH; id=1; quantity=2; dữ liệu hợp lệ, ảnh thật nếu HIGH",201; deposit=500000; GET cùng số tiền,API
+TC-082,REQ-05,Decision table,Cao,"Dữ liệu gốc, phiên mới; sv01 đã login",POST /api/loans rồi GET phiếu,"NORMAL; id=5; quantity=2; dữ liệu hợp lệ, ảnh thật nếu HIGH",201; deposit=200000; GET cùng số tiền,API
+TC-083,REQ-05,Decision table,Cao,"Dữ liệu gốc, phiên mới; sv02 đã login",POST /api/loans rồi GET phiếu,"NORMAL; id=5; quantity=2; dữ liệu hợp lệ, ảnh thật nếu HIGH",201; deposit=100000; GET cùng số tiền,API
+TC-084,REQ-06,State transition,Cao,"Repo fake; stock=4, một phiếu 2 chiếc",Gọi service.item(5),status=REQUESTED; qty=2,available=2,Unit
+TC-085,REQ-06,State transition,Cao,"Repo fake; stock=4, một phiếu 2 chiếc",Gọi service.item(5),status=APPROVED; qty=2,available=2,Unit
+TC-086,REQ-06,State transition,Cao,"Repo fake; stock=4, một phiếu 2 chiếc",Gọi service.item(5),status=BORROWED; qty=2,available=2,Unit
+TC-087,REQ-06,State transition,Cao,"Repo fake; stock=4, một phiếu 2 chiếc",Gọi service.item(5),status=REJECTED; qty=2,available=4,Unit
+TC-088,REQ-06,State transition,Cao,"Repo fake; stock=4, một phiếu 2 chiếc",Gọi service.item(5),status=CANCELLED; qty=2,available=4,Unit
+TC-089,REQ-06,State transition,Cao,"Repo fake; stock=4, một phiếu 2 chiếc",Gọi service.item(5),status=RETURNED; qty=2,available=4,Unit
+TC-090,REQ-06,BVA,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; GET item,id=6; qty=2; còn 1,409; không tạo phiếu; available=1,API
+TC-091,REQ-06,BVA,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; GET item,id=6; qty=1; còn 1,201; available=0,API
+TC-092,REQ-06,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Tạo phiếu 1 loa; staff reject; GET item,id=6; qty=1,201; reject 200 REJECTED; available=1,API
+TC-093,REQ-06,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Tạo phiếu 1 loa; owner cancel; GET item,id=6; qty=1,cancel 200 CANCELLED; available=1,API
+TC-094,REQ-07,BVA,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Tạo hai phiếu trên hai item,"id=5 qty=2, id=6 qty=1",Cả hai 201; tổng giữ=3,API
+TC-095,REQ-07,BVA,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Tạo hai phiếu trên hai item,"id=5 qty=2, id=1 qty=2, ảnh đúng","Phiếu đầu 201, phiếu sau 409; tổng giữ=2",API
+TC-096,REQ-07,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Tạo phiếu qty=2; hủy; tạo phiếu qty=3,id=5; đủ tồn,CANCELLED; phiếu mới 201; tổng giữ=3,API
+TC-097,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REQUESTED, approve",APPROVED; trạng thái mới APPROVED,Unit
+TC-098,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REQUESTED, reject",REJECTED; trạng thái mới REJECTED,Unit
+TC-099,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REQUESTED, cancel",CANCELLED; trạng thái mới CANCELLED,Unit
+TC-100,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REQUESTED, handover",next_status=None; AppError 409; vẫn REQUESTED,Unit
+TC-101,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REQUESTED, return",next_status=None; AppError 409; vẫn REQUESTED,Unit
+TC-102,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"APPROVED, approve",next_status=None; AppError 409; vẫn APPROVED,Unit
+TC-103,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"APPROVED, reject",next_status=None; AppError 409; vẫn APPROVED,Unit
+TC-104,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"APPROVED, cancel",CANCELLED; trạng thái mới CANCELLED,Unit
+TC-105,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"APPROVED, handover",BORROWED; trạng thái mới BORROWED,Unit
+TC-106,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"APPROVED, return",next_status=None; AppError 409; vẫn APPROVED,Unit
+TC-107,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"BORROWED, approve",next_status=None; AppError 409; vẫn BORROWED,Unit
+TC-108,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"BORROWED, reject",next_status=None; AppError 409; vẫn BORROWED,Unit
+TC-109,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"BORROWED, cancel",next_status=None; AppError 409; vẫn BORROWED,Unit
+TC-110,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"BORROWED, handover",next_status=None; AppError 409; vẫn BORROWED,Unit
+TC-111,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"BORROWED, return",RETURNED; trạng thái mới RETURNED,Unit
+TC-112,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REJECTED, approve",next_status=None; AppError 409; vẫn REJECTED,Unit
+TC-113,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REJECTED, reject",next_status=None; AppError 409; vẫn REJECTED,Unit
+TC-114,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REJECTED, cancel",next_status=None; AppError 409; vẫn REJECTED,Unit
+TC-115,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REJECTED, handover",next_status=None; AppError 409; vẫn REJECTED,Unit
+TC-116,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"REJECTED, return",next_status=None; AppError 409; vẫn REJECTED,Unit
+TC-117,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"CANCELLED, approve",next_status=None; AppError 409; vẫn CANCELLED,Unit
+TC-118,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"CANCELLED, reject",next_status=None; AppError 409; vẫn CANCELLED,Unit
+TC-119,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"CANCELLED, cancel",next_status=None; AppError 409; vẫn CANCELLED,Unit
+TC-120,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"CANCELLED, handover",next_status=None; AppError 409; vẫn CANCELLED,Unit
+TC-121,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"CANCELLED, return",next_status=None; AppError 409; vẫn CANCELLED,Unit
+TC-122,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"RETURNED, approve",next_status=None; AppError 409; vẫn RETURNED,Unit
+TC-123,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"RETURNED, reject",next_status=None; AppError 409; vẫn RETURNED,Unit
+TC-124,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"RETURNED, cancel",next_status=None; AppError 409; vẫn RETURNED,Unit
+TC-125,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"RETURNED, handover",next_status=None; AppError 409; vẫn RETURNED,Unit
+TC-126,REQ-08,State transition,Cao,Phiếu có trạng thái s; actor đúng quyền,Gọi next_status và kiểm tra service.change,"RETURNED, return",next_status=None; AppError 409; vẫn RETURNED,Unit
+TC-127,REQ-08,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Tạo phiếu; staff approve/handover/return; đọc lại mỗi bước,"id=5, qty=1",201 REQUESTED; 200 APPROVED; 200 BORROWED; 200 RETURNED; available=4,API
+TC-128,REQ-08,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Tạo phiếu; staff handover ngay; GET phiếu,REQUESTED; handover,409; trạng thái vẫn REQUESTED,API
+TC-129,REQ-08,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập; phiếu REQUESTED,Bấm Hủy; xử lý dialog; kiểm tra dòng phiếu,dismiss,Dialog hiện; phiếu vẫn REQUESTED,Playwright
+TC-130,REQ-08,State transition,Cao,Dữ liệu gốc; sv01 đã đăng nhập; phiếu REQUESTED,Bấm Hủy; xử lý dialog; kiểm tra dòng phiếu,accept,Dialog hiện; phiếu CANCELLED; tồn được trả,Playwright
+TC-131,REQ-08,State transition,Cao,Hai context sv01 và staff; dữ liệu gốc,sv01 tạo; staff duyệt/giao/nhận; sv01 xem lại,"id=5, quantity=1; dữ liệu hợp lệ",REQUESTED → APPROVED → BORROWED → RETURNED; available=4,Playwright
+TC-132,REQ-09,EP,Cao,"Dữ liệu gốc, phiên mới",GET /api/loans,không session,401,API
+TC-133,REQ-09,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans,không session; body hợp lệ,401,API
+TC-134,REQ-09,EP,Cao,"Dữ liệu gốc, phiên mới; staff login",POST /api/loans,staff; body hợp lệ,403,API
+TC-135,REQ-09,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans/{id}/approve,phiếu của sv01,403,API
+TC-136,REQ-09,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập; sv02 có phiếu,GET /api/loans/{id},id phiếu sv02,403,API
+TC-137,REQ-09,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập; sv02 có phiếu,POST /api/loans/{id}/cancel,id phiếu sv02,403; phiếu không đổi,API
+TC-138,REQ-09,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập; hai người có mỗi người một phiếu,GET /api/loans,session sv01,200; chỉ phiếu sv01,API
+TC-139,REQ-09,EP,Cao,"Dữ liệu gốc, phiên mới; staff login; hai người có phiếu",GET /api/loans và GET detail,session staff,200; thấy cả hai; xem được detail,API
+TC-140,REQ-09,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập,GET /api/loans/999,id=999,404,API
+TC-141,REQ-09,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans/{id}/reject,phiếu của sv01,403,API
+TC-142,REQ-09,EP,Cao,"Dữ liệu gốc, phiên mới; staff login; có phiếu",POST /api/loans/{id}/cancel,id của student,403,API
+TC-143,REQ-09,EP,Cao,Dữ liệu gốc; sv01 đã đăng nhập,Mở /staff,session sv01,Điều hướng về /; không có trang quản lý,Playwright
+TC-144,REQ-10,Decision table,Vừa,Repo fake; mail mock; clock stub,Gọi service.review; kiểm tra mock và state,REQUESTED; approve,"APPROVED, send đúng 1 lần",Unit
+TC-145,REQ-10,Decision table,Vừa,Repo fake; mail mock; clock stub,Gọi service.review; kiểm tra mock và state,REQUESTED; reject,"REJECTED, send đúng 1 lần",Unit
+TC-146,REQ-10,Decision table,Vừa,Repo fake; mail mock; clock stub,Gọi service.review; kiểm tra mock và state,APPROVED; approve,"AppError 409, send 0 lần",Unit
+TC-147,REQ-10,Decision table,Vừa,Repo fake; mail mock; clock stub,Gọi service.review; kiểm tra mock và state,RETURNED; reject,"AppError 409, send 0 lần",Unit
+TC-148,REQ-10,Decision table,Vừa,Repo fake; mail mock; clock stub,Gọi service.review; kiểm tra mock và state,APPROVED; handover,"BORROWED, send 0 lần",Unit
+TC-149,REQ-10,Decision table,Vừa,Repo fake; mail mock; clock stub,Gọi service.review; kiểm tra mock và state,BORROWED; return,"RETURNED, send 0 lần",Unit
+TC-150,REQ-10,Error guessing,Vừa,Repo fake; REQUESTED; mail mock ném OSError,Gọi service.review approve,mail lỗi,APPROVED; không propagate OSError; gửi thử đúng 1 lần,Unit
+TC-151,REQ-11,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; thiếu photo,422; fields.photo,API
+TC-152,REQ-11,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; file.txt nội dung text,422; fields.photo,API
+TC-153,REQ-11,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; file.png nội dung text,422; fields.photo,API
+TC-154,REQ-11,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; file.jpg nội dung JPG thật,201; phiếu REQUESTED,API
+TC-155,REQ-11,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; file.png nội dung PNG thật,201; phiếu REQUESTED,API
+TC-156,REQ-11,BVA,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; PNG thật 1.999.999 byte,201,API
+TC-157,REQ-11,BVA,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; PNG thật 2.000.000 byte,201,API
+TC-158,REQ-11,BVA,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; PNG thật 2.000.001 byte,422; fields.photo,API
+TC-159,REQ-11,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans; dữ liệu khác hợp lệ,id=1; qty=1; base64 không hợp lệ,422; fields.photo,API
+TC-160,REQ-11,EP,Vừa,Dữ liệu gốc; sv01 đã đăng nhập,"Mở Laptop, gửi thiếu ảnh rồi tải PNG thử nghiệm và gửi","qty=1, dữ liệu hợp lệ; ảnh thật không chứa PII",Thiếu ảnh: thông báo lỗi; có ảnh: gửi thành công,Playwright
+TC-161,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,body JSON hỏng,400; JSON error; không traceback,API
+TC-162,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,body [],4xx; JSON error; không traceback,API
+TC-163,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,body null,4xx; JSON error; không traceback,API
+TC-164,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,GET /api/items,available=abc,4xx; JSON error; không traceback,API
+TC-165,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,item_id=true,4xx; JSON error; không traceback,API
+TC-166,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,id=5; quantity=true; dữ liệu khác đúng,422; fields.quantity; JSON; không traceback,API
+TC-167,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,id=5; dữ liệu hợp lệ,201; Content-Type JSON; Location=/api/loans/{id}; schema hợp lệ; đúng giá trị; elapsed<500ms,API
+TC-168,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,GET /api/unknown,đường dẫn không tồn tại,4xx; JSON error; không traceback,API
+TC-169,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,"item_id=999, quantity=0",404 trước 422; JSON error,API
+TC-170,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,"item_id=7, quantity=0",422 trước 409; fields.quantity,API
+TC-171,REQ-12,Error guessing,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans,không login; body hỏng,401 trước 400; JSON error,API
+TC-172,REQ-12,Error guessing,Cao,"Dữ liệu gốc, phiên mới; staff login",POST /api/loans,body hỏng,403 trước 400; JSON error,API

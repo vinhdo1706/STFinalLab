@@ -1,0 +1,13 @@
+﻿req,name,risk,unit,api,ui,selenium,total,pass,fail,error,skip,status
+REQ-01,Đăng nhập và đăng xuất,cao,0,9,0,2,11,10,1,0,0,KHONG DAT
+REQ-02,Tìm và lọc thiết bị,thấp,4,7,3,0,14,9,5,0,0,KHONG DAT
+REQ-03,Chi tiết và số lượng còn,vừa,3,3,0,0,6,6,0,0,0,DAT
+REQ-04,Kiểm tra dữ liệu phiếu mượn,cao,40,4,1,0,45,45,0,0,0,DAT
+REQ-05,Đặt cọc và phí trả trễ,cao,24,4,0,0,28,23,5,0,0,KHONG DAT
+REQ-06,Không mượn quá số lượng còn,cao,10,4,0,0,14,11,3,0,0,KHONG DAT
+REQ-07,Giới hạn 3 thiết bị đang giữ,vừa,3,3,0,0,6,2,4,0,0,KHONG DAT
+REQ-08,Vòng đời phiếu mượn,cao,30,2,3,0,35,35,0,0,0,DAT
+REQ-09,Phân quyền,cao,2,11,1,0,14,13,1,0,0,KHONG DAT
+REQ-10,Email thông báo,vừa,7,0,0,0,7,5,2,0,0,KHONG DAT
+REQ-11,Ảnh thẻ sinh viên,vừa,11,11,1,0,23,19,4,0,0,KHONG DAT
+REQ-12,Hợp đồng chung của API,cao,0,12,0,0,12,11,1,0,0,KHONG DAT

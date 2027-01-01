@@ -1,0 +1,9 @@
+[
+  {"name":"lowercase_laptop","tc":"TC-011","q":"laptop","category":"","available":false,"status":200,"ids":[1]},
+  {"name":"mixed_case_trimmed","tc":"TC-012","q":"  LaPtOp  ","category":"","available":false,"status":200,"ids":[1]},
+  {"name":"name_category_available","tc":"TC-013","q":"Máy","category":"VIDEO","available":true,"status":200,"ids":[3]},
+  {"name":"video_available","tc":"TC-014","q":"","category":"VIDEO","available":true,"status":200,"ids":[3]},
+  {"name":"audio_available","tc":"TC-015","q":"","category":"AUDIO","available":true,"status":200,"ids":[5,6]},
+  {"name":"invalid_category","tc":"TC-016","q":"","category":"INVALID","available":false,"status":422,"fields":["category"]},
+  {"name":"no_match","tc":"TC-017","q":"không tồn tại xyz","category":"","available":false,"status":200,"ids":[]}
+]

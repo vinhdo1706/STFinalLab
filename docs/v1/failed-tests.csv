@@ -1,0 +1,56 @@
+﻿layer,node,req,status,actual_message
+unit,tests.unit.test_business_rules::test_deposit_and_late_fee[TC-073],REQ-05,FAIL,"AssertionError: assert 540000 == 500000
+ +  where 540000 = <function late_fee at 0x000002443C93CA60>('HIGH', 3, 6, False)
+ +    where <function late_fee at 0x000002443C93CA60> = rules.late_fee"
+unit,tests.unit.test_business_rules::test_deposit_and_late_fee[TC-074],REQ-05,FAIL,"AssertionError: assert 540000 == 500000
+ +  where 540000 = <function late_fee at 0x000002443C93CA60>('HIGH', 3, 7, True)
+ +    where <function late_fee at 0x000002443C93CA60> = rules.late_fee"
+unit,tests.unit.test_business_rules::test_deposit_and_late_fee[TC-076],REQ-05,FAIL,"AssertionError: assert 520000 == 500000
+ +  where 520000 = <function late_fee at 0x000002443C93CA60>('NORMAL', 2, 26, False)
+ +    where <function late_fee at 0x000002443C93CA60> = rules.late_fee"
+unit,tests.unit.test_business_rules::test_deposit_and_late_fee[TC-077],REQ-05,FAIL,"AssertionError: assert 900000 == 500000
+ +  where 900000 = <function late_fee at 0x000002443C93CA60>('HIGH', 3, 10, False)
+ +    where <function late_fee at 0x000002443C93CA60> = rules.late_fee"
+unit,tests.unit.test_business_rules::test_name_matching[TC-011-unit],REQ-02,FAIL,"AssertionError: assert False is True
+ +  where False = <function match_name at 0x000002443C93CC10>('Laptop Dell', 'laptop')
+ +    where <function match_name at 0x000002443C93CC10> = rules.match_name"
+unit,tests.unit.test_business_rules::test_name_matching[TC-012-unit],REQ-02,FAIL,"AssertionError: assert False is True
+ +  where False = <function match_name at 0x000002443C93CC10>('Laptop Dell', '  LaPtOp  ')
+ +    where <function match_name at 0x000002443C93CC10> = rules.match_name"
+unit,tests.unit.test_notifications::test_invalid_review_has_no_email[TC-146],REQ-10,FAIL,"AssertionError: Expected 'send' to not have been called. Called 1 times.
+Calls: [call('recipient@edu.test', 'EduLend: approve', 'Micro không dây x2')]."
+unit,tests.unit.test_notifications::test_invalid_review_has_no_email[TC-147],REQ-10,FAIL,"AssertionError: Expected 'send' to not have been called. Called 1 times.
+Calls: [call('recipient@edu.test', 'EduLend: reject', 'Micro không dây x2')]."
+unit,tests.unit.test_photos::test_high_value_photo[TC-153-unit-truncated-png],REQ-11,FAIL,Failed: DID NOT RAISE AppError
+unit,tests.unit.test_photos::test_high_value_photo[TC-153-unit-truncated-jpg],REQ-11,FAIL,Failed: DID NOT RAISE AppError
+unit,tests.unit.test_service_loans::test_available_by_status[TC-087],REQ-06,FAIL,assert 2 == 4
+unit,tests.unit.test_service_loans::test_last_item_and_release[TC-092-unit],REQ-06,FAIL,assert 0 == 1
+unit,tests.unit.test_service_loans::test_TC_094_unit_total_three,REQ-07,FAIL,app.service.AppError: Mỗi sinh viên giữ tối đa 3 thiết bị
+unit,tests.unit.test_service_loans::test_TC_096_unit_quota_after_cancel,REQ-07,FAIL,app.service.AppError: Mỗi sinh viên giữ tối đa 3 thiết bị
+unit,tests.unit.test_service_loans::test_return_fee[TC-073-unit-service],REQ-05,FAIL,assert 540000 == 500000
+api,tests.api.test_access_control::test_TC_136_other_user_read,REQ-09,FAIL,"AssertionError: {""item_id"": 5, ""item"": ""Micro không dây"", ""user"": ""sv02"", ""club"": true, ""quantity"": 1, ""date"": ""2027-01-01"", ""due"": ""2027-01-04"", ""purpose"": ""Mượn thiết bị học tập"", ""late_fee"": 0, ""deposit"": 50000, ""status"": ""REQUESTED"", ""id"": 1}"
+api,tests.api.test_bad_requests::test_photos[TC-153-api-truncated-png],REQ-11,FAIL,"AssertionError: {""item_id"": 1, ""item"": ""Laptop Dell"", ""user"": ""sv01"", ""club"": false, ""quantity"": 1, ""date"": ""2027-01-01"", ""due"": ""2027-01-04"", ""purpose"": ""Mượn thiết bị học tập"", ""late_fee"": 0, ""deposit"": 500000, ""status"": ""REQUESTED"", ""id"": 1}"
+api,tests.api.test_bad_requests::test_photos[TC-153-api-truncated-jpg],REQ-11,FAIL,"AssertionError: {""item_id"": 1, ""item"": ""Laptop Dell"", ""user"": ""sv01"", ""club"": false, ""quantity"": 1, ""date"": ""2027-01-01"", ""due"": ""2027-01-04"", ""purpose"": ""Mượn thiết bị học tập"", ""late_fee"": 0, ""deposit"": 500000, ""status"": ""REQUESTED"", ""id"": 1}"
+api,tests.api.test_bad_requests::test_TC_164_bad_query,REQ-12,FAIL,"AssertionError: {""error"": ""Lỗi máy chủ""}
+assert 500 < 500
+ +  where 500 = <Response [500]>.status_code"
+api,tests.api.test_loan_business::test_stock_release[TC-092],REQ-06,FAIL,AssertionError
+api,tests.api.test_loan_business::test_TC_094_quota_exactly_three,REQ-07,FAIL,"AssertionError: {""error"": ""Mỗi sinh viên giữ tối đa 3 thiết bị""}"
+api,tests.api.test_loan_business::test_TC_096_quota_after_cancel,REQ-07,FAIL,"AssertionError: {""error"": ""Mỗi sinh viên giữ tối đa 3 thiết bị""}"
+api,tests.api.test_login_and_catalog::test_TC_007_account_lock,REQ-01,FAIL,"assert [401, 401, 401, 423] == [401, 401, 423, 423]
+  
+  At index 2 diff: 401 != 423
+  Use -v to get more diff"
+api,tests.api.test_login_and_catalog::test_catalog[TC-011],REQ-02,FAIL,"assert [] == [1]
+  
+  Right contains one more item: 1
+  Use -v to get more diff"
+api,tests.api.test_login_and_catalog::test_catalog[TC-012],REQ-02,FAIL,"assert [] == [1]
+  
+  Right contains one more item: 1
+  Use -v to get more diff"
+ui,tests.ui.test_catalog::test_TC_019_unavailable_no_borrow_link[chromium],REQ-02,FAIL,"AssertionError: Micro cài áo: 0; Máy ảnh: 1; expected 0 links each
+assert (0, 1) == (0, 0)
+  
+  At index 1 diff: 1 != 0
+  Use -v to get more diff"
