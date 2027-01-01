@@ -49,4 +49,4 @@ Baseline: commit `c647919dfcc63882e4cb72fd8d12c2480c841af2`. Oracle: FL01 §1.2,
 
 ## Trạng thái kiểm thử cục bộ
 
-33/33 ca bổ sung vượt qua retest sau sửa. Kết quả phát hành của bốn tầng được xác định riêng theo CI và báo cáo v3; không dùng số liệu v2 thay thế.
+33/33 ca bổ sung vượt qua retest sau sửa. DEF-11–DEF-15: retest PASS. CI PR #2: 248/248 PASS, 12/12 REQ đạt. Xem [retest](retest.md) và [RTM](summary.md).

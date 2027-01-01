@@ -7,3 +7,11 @@
 - Local regression Unit/API hai lần: 237/237 PASS mỗi lần, 139 Unit và 98 API.
 - Coverage app.rules 65/65 (100%); mutation 6/6 KILLED.
 - Báo cáo lịch sử v1/v2 không bị thay thế.
+
+## CI sau sửa
+
+- [CI GREEN](https://github.com/vinhdo1706/STFinalLab/actions/runs/53218111349), commit `f9d816572a3cf9dbe54cd0b783ced148da4b771e`.
+- 248/248 PASS; 139 Unit, 98 API, 9 Playwright, 2 Selenium; 0 FAIL/ERROR/SKIP, 12/12 REQ đạt. 21/21 node lỗi ở CI RED đã PASS; 3 ca bổ sung sau CI RED cũng PASS.
+- 57 phép đo tạo phiếu trong JUnit CI; tối đa 17.360 ms, tất cả dưới 500 ms.
+- Artifact gốc: [test-report](https://github.com/vinhdo1706/STFinalLab/actions/runs/53218111349/artifacts/18431589172), SHA-256 `5a2f4074c8f3472a95f598865ddd12e3b6ef552a0323513818a1bbfb1eb9d483`.
+- [Summary/RTM](summary.md), [Dashboard](dashboard.html): sao chép nguyên bản từ artifact đã kiểm tra.

@@ -52,13 +52,17 @@ Chạy riêng một tầng (unit, api, ui hoặc selenium):
 |---|---:|---:|---:|---:|---:|---:|---|
 | v1 | 215 | 189 | 26 | 0 | 0 | 3/12 | NO-GO |
 | v2 | 215 | 215 | 0 | 0 | 0 | 12/12 | GO (kiểm thử cục bộ) |
+| v3 | 248 | 248 | 0 | 0 | 0 | 12/12 | GO (CI) |
 
 v2: 26/26 test thất bại ở v1 đã vượt qua retest; hai lượt regression đều đạt. Statement coverage app.rules 98,36%; mutation 5/5 KILLED.
+
+v3: kiểm thử mở rộng 33 ca về Unicode, JSON, framing HTTP và định dạng ảnh; 205 test case thiết kế, không sửa expected cũ. Retest 33/33 PASS, hai lần regression Unit/API 237/237 PASS, CI 248/248 PASS. Statement coverage app.rules 100% (65/65), mutation 6/6 KILLED. Báo cáo v1/v2 được bảo toàn.
 
 - [Test Plan](docs/test-plan.md), [Test Design](docs/test-design.md), [Test Cases](docs/test-cases.csv)
 - [Exploratory Charters](docs/exploratory-charters.md), [Defect Report](docs/defect-report.md)
 - [Report v1 và RTM](docs/v1/summary.md), [Dashboard v1](docs/v1/dashboard.html)
 - [Report v2 và RTM](docs/v2/summary.md), [Dashboard v2](docs/v2/dashboard.html)
+- [Report v3 và RTM](docs/v3/summary.md), [Dashboard v3](docs/v3/dashboard.html), [Defect Report v3](docs/v3/defect-report.md), [Retest](docs/v3/retest.md), [Coverage](docs/v3/coverage.md), [Mutation](docs/v3/mutation.md)
 - [So sánh](docs/v2/comparison.csv), [Coverage](docs/v2/coverage.md), [Mutation](docs/v2/mutation.md)
 
 Tải dashboard HTML và mở bằng trình duyệt để xem báo cáo. Kết quả CI và artifact thực tế tại [GitHub Actions](https://github.com/vinhdo1706/STFinalLab/actions). Baseline v1 được lưu tại [tag v1](https://github.com/vinhdo1706/STFinalLab/tree/v1) và [lần chạy CI v1](https://github.com/vinhdo1706/STFinalLab/actions/runs/53134578558).
@@ -66,7 +70,8 @@ Tải dashboard HTML và mở bằng trình duyệt để xem báo cáo. Kết q
 - [PR #1 đã merge](https://github.com/vinhdo1706/STFinalLab/pull/1)
 - [CI PR xanh](https://github.com/vinhdo1706/STFinalLab/actions/runs/53141529947)
 - [CI main xanh](https://github.com/vinhdo1706/STFinalLab/actions/runs/53141656904)
-- Clean clone Windows Python 3.10.11: 215/215 PASS, 12/12 REQ đạt; CI dùng Python 3.12.
+- [PR #2](https://github.com/vinhdo1706/STFinalLab/pull/2), [CI RED kiểm thử mở rộng](https://github.com/vinhdo1706/STFinalLab/actions/runs/53217801009), [CI GREEN v3](https://github.com/vinhdo1706/STFinalLab/actions/runs/53218111349).
+- Clean clone v2 Windows Python 3.10.11: 215/215 PASS, 12/12 REQ đạt; CI dùng Python 3.12.
 
 ## Cấu trúc
 
@@ -74,6 +79,6 @@ Tải dashboard HTML và mở bằng trình duyệt để xem báo cáo. Kết q
 - tests/: unit, api, ui, selenium
 - api/, pages/, fixtures/, config/, utils/: khung kiểm thử
 - data/: dữ liệu test và danh sách yêu cầu
-- docs/: thiết kế, defect, báo cáo v1/v2
+- docs/: thiết kế, defect, báo cáo v1/v2/v3
 - .github/workflows/: CI
 - reports/: kết quả chạy cục bộ, không đưa vào Git (trừ .gitkeep)
