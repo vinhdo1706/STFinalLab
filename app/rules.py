@@ -1,5 +1,8 @@
 """Quy tắc nghiệp vụ của EduLend: hàm thuần, không cần server, không đọc đồng hồ."""
 from datetime import date, timedelta
+from io import BytesIO
+
+from PIL import Image
 
 MAX_QUANTITY = 3
 MAX_LOAN_DAYS = 14
@@ -35,7 +38,7 @@ def late_fee(level, quantity, late_days, is_club):
         late_days -= 1                                # câu lạc bộ được miễn ngày trễ đầu tiên
     if late_days <= 0:
         return 0
-    return min(late_days * LATE_PRICE[level], MAX_LATE_FEE) * quantity
+    return min(late_days * LATE_PRICE[level] * quantity, MAX_LATE_FEE)
 
 
 def next_status(status, action):
@@ -51,7 +54,7 @@ def parse_date(text):
 
 
 def match_name(name, keyword):
-    return keyword.strip() in name
+    return keyword.strip().casefold() in name.casefold()
 
 
 def loan_errors(data, today):
@@ -72,10 +75,20 @@ def loan_errors(data, today):
 
 def photo_error(name, content):
     """Ảnh thẻ sinh viên: JPG hoặc PNG thật, tối đa 2 MB. Trả về thông báo hoặc None."""
-    is_jpg = name.lower().endswith((".jpg", ".jpeg")) and content.startswith(b"\xff\xd8\xff")
-    is_png = name.lower().endswith(".png") and content.startswith(b"\x89PNG")
-    if not is_jpg and not is_png:
-        return "Ảnh thẻ phải là file JPG hoặc PNG"
     if len(content) > MAX_FILE_BYTES:
         return "Ảnh tối đa 2 MB"
+    extension = name.lower()
+    expected = "JPEG" if extension.endswith((".jpg", ".jpeg")) else "PNG" if extension.endswith(".png") else None
+    if expected is None:
+        return "Ảnh thẻ phải là file JPG hoặc PNG"
+    try:
+        with Image.open(BytesIO(content)) as image:
+            if image.format != expected:
+                return "Ảnh thẻ phải là file JPG hoặc PNG"
+            image.verify()
+        # verify() kiểm tra cấu trúc; load() kiểm tra dữ liệu ảnh giải mã được.
+        with Image.open(BytesIO(content)) as image:
+            image.load()
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        return "Ảnh thẻ phải là file JPG hoặc PNG"
     return None

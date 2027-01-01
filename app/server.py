@@ -1,4 +1,4 @@
-"""EduLend: web mượn thiết bị. Chỉ dùng thư viện chuẩn của Python.
+"""EduLend: web mượn thiết bị. HTTP server dùng thư viện chuẩn Python.
 
 Chạy:  python -m app.server   → http://127.0.0.1:8000
 """
@@ -138,6 +138,8 @@ class Handler(BaseHTTPRequestHandler):
         if user is None or user["password"] != password:
             if user:
                 FAILS[name] = FAILS.get(name, 0) + 1
+                if FAILS[name] >= MAX_FAILS:
+                    raise AppError(423, "Tài khoản tạm khóa")
             raise AppError(401, "Sai tên đăng nhập hoặc mật khẩu")
         FAILS.pop(name, None)
         SESSIONS.pop(self.sid, None)
@@ -154,7 +156,10 @@ class Handler(BaseHTTPRequestHandler):
         category = self.query.get("category", "")
         if category not in ("", "COMPUTER", "VIDEO", "AUDIO"):
             raise AppError(422, "Dữ liệu không hợp lệ", {"category": "Nhóm là COMPUTER, VIDEO hoặc AUDIO"})
-        only_available = int(self.query.get("available") or "0") == 1
+        available = self.query.get("available", "")
+        if available not in ("", "0", "1"):
+            raise AppError(422, "Dữ liệu không hợp lệ", {"available": "Giá trị là 0 hoặc 1"})
+        only_available = available == "1"
         found = [SERVICE.item(i) for i, item in SERVICE.repo.items.items()
                  if category in ("", item["category"]) and rules.match_name(item["name"], self.query.get("q", ""))]
         if only_available:
@@ -174,7 +179,10 @@ class Handler(BaseHTTPRequestHandler):
         return 200, {"items": items, "total": len(items)}
 
     def loan_get(self, loan_id):
-        return 200, SERVICE.loan(loan_id)
+        loan = SERVICE.loan(loan_id)
+        if self.user["role"] != "STAFF" and loan["user"] != self.user["username"]:
+            raise AppError(403, "Không phải phiếu mượn của bạn")
+        return 200, loan
 
     def loan_cancel(self, loan_id):
         return 200, SERVICE.cancel(self.user, loan_id)

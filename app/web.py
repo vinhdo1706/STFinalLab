@@ -44,7 +44,7 @@ const r=await api('GET','/api/items?'+q);if(r.status!==200){$('#list').innerHTML
 say(true,r.data.total?r.data.total+' thiết bị':'Không tìm thấy thiết bị');
 $('#list').innerHTML=r.data.items.map(p=>`<article class=card data-testid=item-card><h2>${esc(p.name)}</h2>
 <p>${p.active?(p.available?'Còn '+p.available:'Hết thiết bị'):'Ngừng cho mượn'}</p>
-${p.active?`<a href="/items/${p.id}">Mượn ${esc(p.name)}</a>`:''}</article>`).join('')};
+${p.active&&p.available>0?`<a href="/items/${p.id}">Mượn ${esc(p.name)}</a>`:''}</article>`).join('')};
 $('#find').onclick=show;show();""")
 
 ITEM = ("Mượn thiết bị", f"""<div class=card><h1 id=name></h1><p data-testid=available>Đang tải...</p>
