@@ -4,7 +4,7 @@ Bài kiểm thử hệ thống mượn thiết bị EduLend. Bộ test sử dụ
 
 ## Môi trường và cài đặt
 
-Cần Python 3.12 (phiên bản CI), Git và Google Chrome. Selenium Manager quản lý ChromeDriver.
+Cần Python 3.12 (phiên bản CI) hoặc Python 3.10.11 (đã kiểm chứng clean clone trên Windows), Git và Google Chrome. Selenium Manager quản lý ChromeDriver.
 
 Mở PowerShell tại thư mục muốn lưu bài:
 
@@ -12,6 +12,7 @@ Mở PowerShell tại thư mục muốn lưu bài:
 git clone https://github.com/vinhdo1706/STFinalLab.git
 cd STFinalLab
 py -3.12 -m venv .venv
+# Nếu dùng Python 3.10.11, thay dòng tạo venv bằng: py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
 Copy-Item .env.example .env
@@ -61,6 +62,11 @@ v2: 26/26 test thất bại ở v1 đã vượt qua retest; hai lượt regressi
 - [So sánh](docs/v2/comparison.csv), [Coverage](docs/v2/coverage.md), [Mutation](docs/v2/mutation.md)
 
 Tải dashboard HTML và mở bằng trình duyệt để xem báo cáo. Kết quả CI và artifact thực tế tại [GitHub Actions](https://github.com/vinhdo1706/STFinalLab/actions). Baseline v1 được lưu tại [tag v1](https://github.com/vinhdo1706/STFinalLab/tree/v1) và [lần chạy CI v1](https://github.com/vinhdo1706/STFinalLab/actions/runs/53134578558).
+
+- [PR #1 đã merge](https://github.com/vinhdo1706/STFinalLab/pull/1)
+- [CI PR xanh](https://github.com/vinhdo1706/STFinalLab/actions/runs/53141529947)
+- [CI main xanh](https://github.com/vinhdo1706/STFinalLab/actions/runs/53141656904)
+- Clean clone Windows Python 3.10.11: 215/215 PASS, 12/12 REQ đạt; CI dùng Python 3.12.
 
 ## Cấu trúc
 
