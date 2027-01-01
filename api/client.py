@@ -22,8 +22,6 @@ class LendApi:
     def login(self, username, password=settings.PASSWORD):
         return self.call("POST", "/api/login", json={"username": username, "password": password})
 
-    # TODO: logout, items, item, lend, loans, loan, act
-
     def logout(self):
         return self.call("POST", "/api/logout")
 

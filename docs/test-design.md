@@ -86,3 +86,16 @@ Tổng 30 tổ hợp: 6 hợp lệ, 24 không hợp lệ. Dialog hủy: dismiss 
 | REQ-12 | TC-161 – TC-172 | 12 |
 
 Oracle chung: API trả JSON cho toàn bộ response; khi lỗi kiểm tra không có traceback; đọc lại trạng thái/tồn sau các thao tác làm thay đổi dữ liệu. Mọi test độc lập, không ghi mật khẩu vào test.
+
+## Bổ sung kiểm thử biên sau v2
+
+TC-173–TC-205 mở rộng bộ thiết kế gốc TC-001–TC-172, không thay đổi expected cũ.
+- TC-173–183: JSON sai Unicode, số không hữu hạn, cấu trúc quá sâu hoặc byte UTF-8 lỗi; kiểm tra status, JSON schema, không traceback, danh sách phiếu, tồn kho và khả năng tạo phiếu tiếp theo.
+- TC-184–187, TC-193–194: Unicode hợp lệ, tiếng Việt, emoji, dấu tổ hợp, biên 10/200 ký tự; tiêu chí độ dài tính theo code point như Python str.
+- TC-188–190: thứ tự xác thực/phân quyền trước JSON, ID số quá dài.
+- TC-191–192: tính toàn vẹn kho tại tầng nghiệp vụ khi gọi trực tiếp LoanService.
+- TC-195–202: framing HTTP sai, phương thức không hỗ trợ và ngữ nghĩa HEAD (không trả body).
+
+Giới hạn chấp nhận JSON lồng tối đa 100 cấp là ràng buộc phòng vệ của bản sửa, không phải yêu cầu mới từ đề; schema mượn thực tế chỉ có object lồng của photo.
+
+- TC-203: ảnh JPEG có phần mở rộng PNG; kiểm tra nhánh định dạng không khớp. TC-204–205: kiểm tra ngay tại và vượt giới hạn độ sâu 100 cấp.

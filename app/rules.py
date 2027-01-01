@@ -70,6 +70,11 @@ def loan_errors(data, today):
     purpose = data.get("purpose")
     if not isinstance(purpose, str) or not 10 <= len(purpose.strip()) <= 200:
         errors["purpose"] = "Mục đích dài 10–200 ký tự"
+    else:
+        try:
+            purpose.encode("utf-8")
+        except UnicodeEncodeError:
+            errors["purpose"] = "Mục đích chứa ký tự Unicode không hợp lệ"
     return errors
 
 

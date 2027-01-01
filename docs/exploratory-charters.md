@@ -22,4 +22,4 @@ Mục tiêu: khám phá ứng dụng trên máy Windows, ≥30 phút hoạt đ�
 - Oracle: mục 1.2 của FL01; CSV nhóm REQ-01, 03, 06, 08–10, 12.
 
 ## Nhật ký thực thi
-Chưa có phiên exploratory được thực thi tại thời điểm lập tài liệu. Ghi bằng công cụ `tools/explore.py`; mỗi ghi nhận gồm bước/dữ liệu, expected, actual (status/UI), tham chiếu evidence và câu hỏi/defect nghi vấn. Chỉ tính thời gian thực sự thao tác; trừ giờ nghỉ. Không đánh dấu PASS nếu chưa quan sát. Nếu không chạy được một bước, ghi BLOCKED và lý do.
+Đã thực hiện hai charter EX-01 và EX-02 qua sáu phần (Part01–Part06), với 47 quan sát và 6 sai lệch riêng biệt. Tổng thời lượng các phiên là 33 phút 01 giây; đây là thời lượng phiên, không phải số đo hoạt động thuần. Nhật ký ghi expected, actual và minh chứng quan sát; kết quả chi tiết được trình bày trong mục exploratory testing của báo cáo. Các ca xác nhận nghiệp vụ và email được kiểm tra độc lập bằng test tự động; không suy diễn kết quả từ UI.

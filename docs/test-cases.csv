@@ -171,3 +171,36 @@ TC-169,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST
 TC-170,REQ-12,Error guessing,Cao,Dữ liệu gốc; sv01 đã đăng nhập,POST /api/loans,"item_id=7, quantity=0",422 trước 409; fields.quantity,API
 TC-171,REQ-12,Error guessing,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans,không login; body hỏng,401 trước 400; JSON error,API
 TC-172,REQ-12,Error guessing,Cao,"Dữ liệu gốc, phiên mới; staff login",POST /api/loans,body hỏng,403 trước 400; JSON error,API
+TC-173,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,High surrogate đơn,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-174,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,Low surrogate đơn,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-175,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,Cặp surrogate đảo thứ tự,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-176,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,Surrogate trong photo.name,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-177,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,Surrogate trong key JSON,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-178,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,NaN,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-179,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,Infinity,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-180,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,-Infinity,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-181,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,Số mũ vượt miền hữu hạn 1e999,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-182,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,JSON lồng 1500 cấp,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-183,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",Tạo phiếu hợp lệ; POST body lỗi; GET phiếu và tồn kho; tạo phiếu hợp lệ tiếp,UTF-8 sai byte,400 JSON; không traceback; giữ nguyên phiếu và tồn; ID tiếp theo liên tục,API
+TC-184,REQ-04; REQ-12,EP/BVA,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans rồi GET lại,Tiếng Việt,201; Location; dữ liệu round-trip đúng; dưới 500 ms,API
+TC-185,REQ-04; REQ-12,EP/BVA,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans rồi GET lại,10 emoji,201; Location; dữ liệu round-trip đúng; dưới 500 ms,API
+TC-186,REQ-04; REQ-12,EP/BVA,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans rồi GET lại,200 ký tự ệ,201; Location; dữ liệu round-trip đúng; dưới 500 ms,API
+TC-187,REQ-04; REQ-12,EP/BVA,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans rồi GET lại,"10 code point có dấu tổ hợp, khoảng trắng ngoài",201; Location; dữ liệu round-trip đúng; dưới 500 ms,API
+TC-188,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans với Unicode sai,Khách,401; kiểm tra quyền trước JSON,API
+TC-189,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans với Unicode sai,STAFF,403; kiểm tra quyền trước JSON,API
+TC-190,REQ-12,BVA,Cao,"Dữ liệu gốc, phiên mới",GET /api/items/{id},4500 chữ số 9,404 JSON; không traceback,API
+TC-191,REQ-04; REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",loan_errors và LoanService.create,U+D800,422 trường purpose; kho và phiếu không đổi,Unit
+TC-192,REQ-04; REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",loan_errors và LoanService.create,U+DFFF,422 trường purpose; kho và phiếu không đổi,Unit
+TC-193,REQ-04,BVA,Cao,"Dữ liệu gốc, phiên mới",loan_errors,10 emoji,Không lỗi,Unit
+TC-194,REQ-04,BVA,Cao,"Dữ liệu gốc, phiên mới",loan_errors,200 ký tự ệ,Không lỗi,Unit
+TC-195,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login với raw framing lỗi,Content-Length abc,400 JSON; không traceback,API
+TC-196,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login với raw framing lỗi,Content-Length -1,400 JSON; không traceback,API
+TC-197,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login với raw framing lỗi,Body ngắn hơn Content-Length,400 JSON; không traceback,API
+TC-198,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login với raw framing lỗi,Hai Content-Length khác nhau,400 JSON; không traceback,API
+TC-199,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",POST /api/login với raw framing lỗi,Transfer-Encoding chunked,400 JSON; không traceback,API
+TC-200,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",OPTIONS /api/items,OPTIONS,405 JSON; không traceback,API
+TC-201,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",TRACE /api/items,TRACE,405 JSON; không traceback,API
+TC-202,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",HEAD /api/items,HEAD,405; Content-Type JSON; HEAD không có body,API
+TC-203,REQ-11,EP,Cao,Ảnh JPG mẫu,Gọi photo_error,"Tên card.png, nội dung JPEG thật",Trả lỗi định dạng ảnh,Unit
+TC-204,REQ-12,BVA,"Dữ liệu gốc, phiên mới",POST /api/loans,JSON sâu 100 cấp,201 JSON; read-back đúng; dưới 500 ms,API
+TC-205,REQ-12,BVA,"Dữ liệu gốc, phiên mới",POST /api/loans,JSON sâu 101 cấp,400 JSON; phiếu và tồn không đổi,API
