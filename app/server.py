@@ -3,6 +3,7 @@
 Chạy:  python -m app.server   → http://127.0.0.1:8000
 """
 import json
+import math
 import os
 import re
 import secrets
@@ -17,6 +18,7 @@ from app.web import page_html
 
 LOCK = threading.Lock()
 MAX_BODY = 5_000_000
+MAX_JSON_DEPTH = 100
 MAX_FAILS = 3
 
 
@@ -50,11 +52,24 @@ class Handler(BaseHTTPRequestHandler):
         cookie = SimpleCookie(self.headers.get("Cookie", ""))
         self.sid = cookie["session"].value if "session" in cookie else None
         self.set_cookie = None
-        size = int(self.headers.get("Content-Length") or 0)
+        lengths = self.headers.get_all("Content-Length", [])
+        try:
+            if self.headers.get("Transfer-Encoding") or len(lengths) > 1:
+                raise ValueError
+            length = lengths[0].strip() if lengths else "0"
+            if not re.fullmatch(r"[0-9]+", length):
+                raise ValueError
+            size = int(length)
+        except ValueError:
+            self.close_connection = True
+            return self.send_json(400, {"error": "Độ dài body không hợp lệ"})
         if size > MAX_BODY:
             self.close_connection = True
             return self.send_json(413, {"error": "Dữ liệu quá lớn"})
         raw = self.rfile.read(size)
+        if len(raw) != size:
+            self.close_connection = True
+            return self.send_json(400, {"error": "Body không đầy đủ"})
         with LOCK:
             self.user = USERS.get(SESSIONS.get(self.sid))
             if not url.path.startswith("/api/"):
@@ -71,6 +86,15 @@ class Handler(BaseHTTPRequestHandler):
 
     do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = handle_any
 
+    def send_error(self, code, message=None, explain=None):
+        # BaseHTTPRequestHandler mặc định trả 501 HTML cho phương thức lạ.
+        path = getattr(self, "path", "")
+        if code == 501 and path.startswith("/api/"):
+            self.set_cookie = None
+            self.close_connection = True
+            return self.send_json(405, {"error": "Phương thức không hỗ trợ"})
+        super().send_error(code, message, explain)
+
     def route(self, path, raw):
         known = False
         for method, pattern, role, action in ROUTES:
@@ -85,7 +109,11 @@ class Handler(BaseHTTPRequestHandler):
             if role in ("STUDENT", "STAFF") and self.user["role"] != role:
                 raise AppError(403, "Không có quyền thực hiện")
             self.body = self.read_json(raw)
-            return action(self, *(int(g) if g.isdigit() else g for g in match.groups()))
+            try:
+                args = [int(g) if g.isdigit() else g for g in match.groups()]
+            except ValueError:
+                raise AppError(404, "Không tìm thấy")
+            return action(self, *args)
         raise AppError(405 if known else 404, "Phương thức không hỗ trợ" if known else "Không tìm thấy")
 
     def read_json(self, raw):
@@ -93,11 +121,32 @@ class Handler(BaseHTTPRequestHandler):
             return {}
         try:
             body = json.loads(raw)
-        except ValueError:
+            self.validate_json(body)
+        except (ValueError, RecursionError):
             raise AppError(400, "JSON không hợp lệ")
         if not isinstance(body, dict):
             raise AppError(400, "Body phải là object")
         return body
+
+    @staticmethod
+    def validate_json(body):
+        # Chỉ chấp nhận dữ liệu JSON có thể biểu diễn hợp lệ; giới hạn độ sâu
+        # lớn hơn nhiều so với schema phiếu mượn để tránh lỗi khi xử lý.
+        pending = [(body, 0)]
+        while pending:
+            value, depth = pending.pop()
+            if depth > MAX_JSON_DEPTH:
+                raise ValueError("JSON quá sâu")
+            if isinstance(value, str):
+                value.encode("utf-8")
+            elif isinstance(value, float) and not math.isfinite(value):
+                raise ValueError("Số không hữu hạn")
+            elif isinstance(value, dict):
+                for key, child in value.items():
+                    key.encode("utf-8")
+                    pending.append((child, depth + 1))
+            elif isinstance(value, list):
+                pending.extend((child, depth + 1) for child in value)
 
     def reply(self, status, content_type, data, headers=()):
         self.send_response(status)
@@ -109,7 +158,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(data)
+        if self.command != "HEAD":
+            self.wfile.write(data)
 
     def send_json(self, status, body, headers=()):
         self.reply(status, "application/json; charset=utf-8",

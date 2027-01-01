@@ -86,3 +86,24 @@ def test_auth_before_invalid_unicode(guest, account, check, role, status):
 @pytest.mark.req("REQ-12")
 def test_TC_190_oversized_numeric_id(guest, check):
     check(guest.item("9" * 4500), 404, schemas.ERROR)
+
+
+@pytest.mark.req("REQ-12")
+@pytest.mark.parametrize("depth,status", [
+    pytest.param(100, 201, id="TC-204"),
+    pytest.param(101, 400, id="TC-205"),
+])
+def test_json_depth_boundary(account, check, depth, status):
+    client = account("sv01")
+    # Root object depth 0; a scalar at the end of the array chain is depth N.
+    raw = json.dumps(loan_data()).encode("ascii")
+    raw = raw[:-1] + b', "extra": ' + b"[" * (depth - 1) + b"0" + b"]" * (depth - 1) + b"}"
+    res = client.call("POST", "/api/loans", data=raw,
+                      headers={"Content-Type": "application/json"})
+    if status == 201:
+        loan = check(res, 201, schemas.LOAN, max_ms=500)
+        check(client.loans(), 200, schemas.LOANS, {"total": 1, "items": [loan]})
+    else:
+        check(res, 400, schemas.ERROR)
+        check(client.loans(), 200, schemas.LOANS, {"total": 0, "items": []})
+        check(client.item(5), 200, schemas.ITEM, {"available": 4})

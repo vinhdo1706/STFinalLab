@@ -34,3 +34,11 @@ def test_invalid_unicode_rejected_before_storage(actual_service, student, suffix
 def test_valid_unicode_length(purpose):
     today = date(2027, 1, 1)
     assert rules.loan_errors(loan_data(today=today, purpose=purpose), today) == {}
+
+
+@pytest.mark.req("REQ-11")
+def test_TC_203_image_extension_mismatch():
+    from pathlib import Path
+
+    image = Path(__file__).resolve().parents[2] / "data" / "unit_assets" / "valid.jpg"
+    assert rules.photo_error("card.png", image.read_bytes()) is not None

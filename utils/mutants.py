@@ -16,6 +16,7 @@ MUTANTS = [  # (tên, file trong app/, đoạn code gốc, đoạn code bị là
     ("M3 tìm tên phân biệt hoa thường", "rules.py", "keyword.strip().casefold() in name.casefold()", "keyword.strip() in name"),
     ("M4 từ chối đúng 3 thiết bị", "service.py", "held + data[\"quantity\"] > MAX_ITEMS", "held + data[\"quantity\"] >= MAX_ITEMS"),
     ("M5 giữ tồn phiếu đã từ chối", "service.py", 'x["status"] in ("REQUESTED", "APPROVED", "BORROWED")', 'x["status"] not in ("CANCELLED", "RETURNED")'),
+    ("M6 chấp nhận Unicode không hợp lệ", "rules.py", 'purpose.encode("utf-8")', 'purpose.encode("utf-8", errors="surrogatepass")'),
 ]
 
 
