@@ -12,7 +12,10 @@ from config.settings import ROOT
 
 MUTANTS = [  # (tên, file trong app/, đoạn code gốc, đoạn code bị làm hỏng)
     ("M1 mượn được 4 thiết bị một phiếu", "rules.py", "MAX_QUANTITY = 3", "MAX_QUANTITY = 4"),
-    # TODO: thêm ít nhất 4 mutant nữa
+    ("M2 bỏ trần phí cả phiếu", "rules.py", "min(late_days * LATE_PRICE[level] * quantity, MAX_LATE_FEE)", "late_days * LATE_PRICE[level] * quantity"),
+    ("M3 tìm tên phân biệt hoa thường", "rules.py", "keyword.strip().casefold() in name.casefold()", "keyword.strip() in name"),
+    ("M4 từ chối đúng 3 thiết bị", "service.py", "held + data[\"quantity\"] > MAX_ITEMS", "held + data[\"quantity\"] >= MAX_ITEMS"),
+    ("M5 giữ tồn phiếu đã từ chối", "service.py", 'x["status"] in ("REQUESTED", "APPROVED", "BORROWED")', 'x["status"] not in ("CANCELLED", "RETURNED")'),
 ]
 
 

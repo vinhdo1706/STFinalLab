@@ -42,7 +42,7 @@ class MemoryRepo:
 
     def holding(self):
         """Các phiếu đang giữ thiết bị."""
-        return [x for x in self.loans.values() if x["status"] not in ("CANCELLED", "RETURNED")]
+        return [x for x in self.loans.values() if x["status"] in ("REQUESTED", "APPROVED", "BORROWED")]
 
 
 class LoanService:
@@ -73,7 +73,7 @@ class LoanService:
         if not item["active"]:
             raise AppError(409, "Thiết bị đã ngừng cho mượn")
         held = sum(x["quantity"] for x in self.repo.holding() if x["user"] == user["username"])
-        if held + data["quantity"] >= MAX_ITEMS:
+        if held + data["quantity"] > MAX_ITEMS:
             raise AppError(409, "Mỗi sinh viên giữ tối đa 3 thiết bị")
         if data["quantity"] > item["available"]:
             raise AppError(409, "Không đủ thiết bị")
@@ -121,9 +121,9 @@ class LoanService:
     def review(self, loan_id, action, email):
         """STAFF duyệt (approve), từ chối (reject), giao (handover), nhận lại (return)."""
         loan = self.loan(loan_id)
+        self.change(loan, action)
         if action in ("approve", "reject"):
             self.notify(loan, action, email)
-        self.change(loan, action)
         if action == "return":
             late_days = (self.now().date() - rules.parse_date(loan["due"])).days
             level = self.repo.items[loan["item_id"]]["level"]
