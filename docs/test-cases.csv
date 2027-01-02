@@ -202,5 +202,5 @@ TC-200,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",OPTIONS /api/items,OPTION
 TC-201,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",TRACE /api/items,TRACE,405 JSON; không traceback,API
 TC-202,REQ-12,EP,Cao,"Dữ liệu gốc, phiên mới",HEAD /api/items,HEAD,405; Content-Type JSON; HEAD không có body,API
 TC-203,REQ-11,EP,Cao,Ảnh JPG mẫu,Gọi photo_error,"Tên card.png, nội dung JPEG thật",Trả lỗi định dạng ảnh,Unit
-TC-204,REQ-12,BVA,"Dữ liệu gốc, phiên mới",POST /api/loans,JSON sâu 100 cấp,201 JSON; read-back đúng; dưới 500 ms,API
-TC-205,REQ-12,BVA,"Dữ liệu gốc, phiên mới",POST /api/loans,JSON sâu 101 cấp,400 JSON; phiếu và tồn không đổi,API
+TC-204,REQ-12,BVA,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans,JSON sâu 100 cấp,201 JSON; read-back đúng; dưới 500 ms,API
+TC-205,REQ-12,BVA,Cao,"Dữ liệu gốc, phiên mới",POST /api/loans,JSON sâu 101 cấp,400 JSON; phiếu và tồn không đổi,API
